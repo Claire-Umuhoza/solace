@@ -1,0 +1,3008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>isôoko — Discover What Matters</title>
+<meta name="description" content="isôoko is a modern publishing platform for jobs, articles, news, and announcements in Rwanda and beyond.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0d;
+    --ink-2: #3a3733;
+    --ink-3: #6b6763;
+    --ink-4: #9b9894;
+    --paper: #faf9f6;
+    --paper-2: #f2f0eb;
+    --paper-3: #e8e5de;
+    --accent: #c8441a;
+    --accent-2: #e8592a;
+    --accent-light: #fff0eb;
+    --teal: #1a7c6e;
+    --teal-light: #e6f4f1;
+    --gold: #b8860b;
+    --gold-light: #fdf8e8;
+    --border: #dedad3;
+    --border-2: #ccc8c0;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --mono: 'DM Mono', monospace;
+    --radius: 4px;
+    --radius-lg: 10px;
+    --shadow: 0 1px 3px rgba(15,14,13,0.08), 0 4px 12px rgba(15,14,13,0.06);
+    --shadow-lg: 0 8px 32px rgba(15,14,13,0.12);
+    --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── VIEWS ── */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ── TOP TICKER ── */
+  .ticker-bar {
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 12px;
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+    padding: 7px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .ticker-inner {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    white-space: nowrap;
+    animation: ticker 40s linear infinite;
+  }
+  .ticker-inner:hover { animation-play-state: paused; }
+  .ticker-item { padding: 0 2rem; opacity: 0.75; }
+  .ticker-item:first-child { opacity: 1; color: var(--accent-2); }
+  .ticker-sep { opacity: 0.3; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 68px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .logo {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    cursor: pointer;
+  }
+  .logo span { color: var(--accent); }
+  .logo-tagline {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--ink-4);
+    text-transform: uppercase;
+    display: block;
+    margin-top: -4px;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: var(--paper-2);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 0 1rem;
+    gap: 8px;
+    transition: var(--transition);
+  }
+  .search-bar:focus-within {
+    border-color: var(--accent);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(200,68,26,0.08);
+  }
+  .search-bar input {
+    border: none;
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    width: 200px;
+    padding: 8px 0;
+    outline: none;
+  }
+  .search-bar input::placeholder { color: var(--ink-4); }
+  .search-icon { color: var(--ink-4); font-size: 14px; }
+  .btn-admin {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: var(--radius);
+    padding: 8px 16px;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: var(--transition);
+  }
+  .btn-admin:hover { background: var(--accent); }
+
+  /* ── NAV ── */
+  .nav-bar {
+    border-top: 1px solid var(--border);
+    background: var(--paper);
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-link {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-decoration: none;
+    padding: 12px 16px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: var(--transition);
+    cursor: pointer;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: var(--sans);
+  }
+  .nav-link:hover, .nav-link.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── LAYOUT ── */
+  .page-wrapper {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── HERO / FEATURED ── */
+  .hero-section {
+    padding: 2.5rem 0 3rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 1.5px;
+    background: var(--border);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .hero-main {
+    grid-column: span 2;
+    grid-row: span 2;
+    position: relative;
+    background: var(--ink);
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .hero-img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    opacity: 0.7;
+    display: block;
+    transition: transform 0.6s ease, opacity 0.3s ease;
+  }
+  .hero-main:hover .hero-img { transform: scale(1.03); opacity: 0.55; }
+  .hero-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(15,14,13,0.95) 0%, transparent 100%);
+  }
+  .hero-cat {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 8px;
+    display: inline-block;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+  .hero-excerpt {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+  }
+  .hero-side { background: var(--paper); cursor: pointer; overflow: hidden; }
+  .hero-side-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .hero-side:hover .hero-side-img { transform: scale(1.04); }
+  .hero-side-content { padding: 1rem 1.25rem; }
+  .hero-side-cat {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .hero-side-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .hero-side:hover .hero-side-title { color: var(--accent); }
+  .hero-side-date { font-size: 11px; color: var(--ink-4); }
+
+  /* ── SECTION HEADINGS ── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-head-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-head-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 22px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .section-see-all {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+    background: none;
+    border: none;
+    font-family: var(--sans);
+  }
+  .section-see-all:hover { color: var(--accent); }
+
+  /* ── POST CARDS ── */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .post-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow var(--transition), transform var(--transition);
+  }
+  .post-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+  .post-card-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    background: var(--paper-2);
+  }
+  .post-card-body { padding: 1.25rem; }
+  .post-card-cat {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+  .cat-jobs { background: var(--teal-light); color: var(--teal); }
+  .cat-articles { background: var(--gold-light); color: var(--gold); }
+  .cat-news { background: var(--accent-light); color: var(--accent); }
+  .cat-announcements { background: #f0ebff; color: #6b3fa0; }
+  .post-card-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 8px;
+    transition: color var(--transition);
+  }
+  .post-card:hover .post-card-title { color: var(--accent); }
+  .post-card-excerpt {
+    font-size: 13.5px;
+    color: var(--ink-3);
+    line-height: 1.55;
+    margin-bottom: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .post-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-4);
+    border-top: 1px solid var(--paper-3);
+    padding-top: 10px;
+  }
+  .post-card-views { display: flex; align-items: center; gap: 4px; }
+  .tag-pill {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    background: var(--paper-2);
+    color: var(--ink-3);
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── JOB LIST ── */
+  .job-list { display: flex; flex-direction: column; gap: 1rem; }
+  .job-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    transition: box-shadow var(--transition), border-color var(--transition);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .job-card:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--border-2);
+  }
+  .job-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius);
+    background: var(--paper-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .job-info { flex: 1; }
+  .job-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .job-card:hover .job-title { color: var(--accent); }
+  .job-company { font-size: 13px; color: var(--ink-3); margin-bottom: 8px; }
+  .job-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .job-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--ink-3);
+    background: var(--paper-2);
+  }
+  .job-tag.type { background: var(--teal-light); color: var(--teal); border-color: transparent; }
+  .job-tag.urgent { background: var(--accent-light); color: var(--accent); border-color: transparent; }
+  .job-right { text-align: right; flex-shrink: 0; }
+  .job-deadline { font-size: 12px; color: var(--ink-4); margin-bottom: 6px; }
+  .job-salary { font-size: 13px; font-weight: 500; color: var(--teal); }
+
+  /* ── SIDEBAR ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 3rem;
+    align-items: start;
+  }
+  .sidebar-widget {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .sidebar-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .trending-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--paper-3);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .trending-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .trending-item:first-child { padding-top: 0; }
+  .trending-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--paper-3);
+    line-height: 1;
+    min-width: 32px;
+    transition: var(--transition);
+  }
+  .trending-item:hover .trending-num { color: var(--accent); }
+  .trending-title {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+    transition: color var(--transition);
+  }
+  .trending-item:hover .trending-title { color: var(--accent); }
+  .trending-meta { font-size: 11px; color: var(--ink-4); margin-top: 3px; }
+  .newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .newsletter-form input {
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--ink);
+    background: var(--paper);
+    outline: none;
+    transition: var(--transition);
+  }
+  .newsletter-form input:focus {
+    border-color: var(--accent);
+    background: white;
+  }
+  .btn-subscribe {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: var(--transition);
+  }
+  .btn-subscribe:hover { background: var(--ink); }
+  .newsletter-note { font-size: 11px; color: var(--ink-4); text-align: center; }
+  .cat-links { display: flex; flex-direction: column; gap: 4px; }
+  .cat-link-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background var(--transition);
+    font-size: 14px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .cat-link-item:hover { background: var(--paper-2); color: var(--accent); }
+  .cat-count {
+    font-size: 11px;
+    background: var(--paper-2);
+    color: var(--ink-4);
+    padding: 2px 8px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── SINGLE POST VIEW ── */
+  .post-hero {
+    background: var(--ink);
+    padding: 4rem 0 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .post-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.2;
+    filter: blur(2px);
+    transform: scale(1.1);
+  }
+  .post-hero-inner {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .post-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+  }
+  .post-breadcrumb span { cursor: pointer; }
+  .post-breadcrumb span:hover { color: rgba(255,255,255,0.9); }
+  .post-cat-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: white;
+    padding: 4px 12px;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+  }
+  .post-hero-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .post-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+  }
+  .post-author-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .post-author-info { display: flex; align-items: center; gap: 10px; }
+  .post-article {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+  .post-lead {
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--ink-2);
+    line-height: 1.65;
+    margin-bottom: 2.5rem;
+    font-family: var(--serif);
+    font-style: italic;
+    border-left: 3px solid var(--accent);
+    padding-left: 1.5rem;
+  }
+  .post-body { font-size: 17px; color: var(--ink-2); line-height: 1.85; }
+  .post-body h2 {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 2.5rem 0 1rem;
+    line-height: 1.2;
+  }
+  .post-body h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 2rem 0 0.75rem;
+  }
+  .post-body p { margin-bottom: 1.5rem; }
+  .post-body ul, .post-body ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .post-body li { margin-bottom: 0.5rem; }
+  .post-body blockquote {
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.5rem;
+    background: var(--paper-2);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin: 2rem 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ink-2);
+  }
+  .post-body strong { color: var(--ink); font-weight: 600; }
+  .post-tags {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .post-tag {
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border-2);
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: var(--transition);
+    background: white;
+    font-family: var(--sans);
+  }
+  .post-tag:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .share-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--paper-2);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+  }
+  .share-label { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .share-btn {
+    font-size: 12px;
+    padding: 7px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    background: white;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--sans);
+    font-weight: 500;
+  }
+  .share-btn:hover { background: var(--ink); color: white; border-color: var(--ink); }
+  .related-posts { border-top: 2px solid var(--ink); margin-top: 4rem; padding-top: 2rem; }
+  .related-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+
+  /* ── ADMIN LOGIN ── */
+  .auth-view {
+    min-height: 100vh;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .auth-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(200,68,26,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(26,124,110,0.08) 0%, transparent 50%);
+  }
+  .auth-card {
+    position: relative;
+    background: var(--paper);
+    border-radius: 16px;
+    padding: 3rem;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+  }
+  .auth-logo {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .auth-logo span { color: var(--accent); }
+  .auth-subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-4);
+    margin-bottom: 2.5rem;
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+  }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+    font-family: var(--mono);
+  }
+  .form-input {
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 15px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--ink);
+    background: white;
+    outline: none;
+    transition: var(--transition);
+  }
+  .form-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(200,68,26,0.1);
+  }
+  .btn-login {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: var(--radius);
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: var(--transition);
+    margin-top: 0.5rem;
+  }
+  .btn-login:hover { background: var(--ink); }
+  .auth-error {
+    background: var(--accent-light);
+    border: 1px solid rgba(200,68,26,0.3);
+    color: var(--accent);
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    margin-bottom: 1rem;
+    display: none;
+  }
+  .auth-error.show { display: block; }
+
+  /* ── ADMIN DASHBOARD ── */
+  .admin-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+    background: #f5f4f1;
+  }
+  .admin-sidebar {
+    background: var(--ink);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .admin-logo {
+    padding: 1.5rem 1.75rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .admin-logo-text {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    display: block;
+  }
+  .admin-logo-text span { color: var(--accent-2); }
+  .admin-logo-sub {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    margin-top: 2px;
+    display: block;
+  }
+  .admin-nav { padding: 1.5rem 0; flex: 1; }
+  .admin-nav-section {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    padding: 0 1.75rem;
+    margin-bottom: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .admin-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 1.75rem;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+    text-decoration: none;
+    font-family: var(--sans);
+    background: none;
+    border-top: none;
+    border-right: none;
+    border-bottom: none;
+    width: 100%;
+    text-align: left;
+  }
+  .admin-nav-item:hover { color: white; background: rgba(255,255,255,0.05); }
+  .admin-nav-item.active {
+    color: white;
+    background: rgba(200,68,26,0.15);
+    border-left-color: var(--accent);
+  }
+  .admin-nav-item .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+  .admin-nav-item .badge {
+    margin-left: auto;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .admin-user {
+    padding: 1.25rem 1.75rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .admin-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+  }
+  .admin-user-name { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.85); }
+  .admin-user-role { font-size: 11px; color: rgba(255,255,255,0.35); }
+  .admin-main { padding: 2rem 2.5rem; }
+  .admin-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+  .admin-page-title {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .admin-page-sub { font-size: 14px; color: var(--ink-3); margin-top: 2px; }
+  .admin-actions { display: flex; gap: 10px; }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: var(--transition);
+  }
+  .btn-primary:hover { background: var(--ink); }
+  .btn-outline {
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--border-2);
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .btn-outline:hover { background: var(--paper-2); }
+
+  /* ── STAT CARDS ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+  .stat-card.posts::before { background: var(--accent); }
+  .stat-card.jobs::before { background: var(--teal); }
+  .stat-card.views::before { background: var(--gold); }
+  .stat-card.users::before { background: #6b3fa0; }
+  .stat-icon { font-size: 28px; margin-bottom: 0.75rem; }
+  .stat-value {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 13px; color: var(--ink-3); }
+  .stat-change {
+    font-size: 12px;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .stat-change.up { color: var(--teal); }
+  .stat-change.down { color: var(--accent); }
+
+  /* ── ADMIN TABLE ── */
+  .admin-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .admin-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .admin-card-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .admin-table { width: 100%; border-collapse: collapse; }
+  .admin-table th {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--ink-4);
+    padding: 10px 1.5rem;
+    text-align: left;
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+  }
+  .admin-table td {
+    padding: 14px 1.5rem;
+    font-size: 14px;
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--paper-3);
+  }
+  .admin-table tr:last-child td { border-bottom: none; }
+  .admin-table tr:hover td { background: var(--paper); }
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+  }
+  .status-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  .status-published { background: var(--teal-light); color: var(--teal); }
+  .status-published::before { background: var(--teal); }
+  .status-draft { background: var(--paper-2); color: var(--ink-4); }
+  .status-draft::before { background: var(--ink-4); }
+  .status-scheduled { background: var(--gold-light); color: var(--gold); }
+  .status-scheduled::before { background: var(--gold); }
+  .table-actions { display: flex; gap: 6px; }
+  .tbl-btn {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--sans);
+  }
+  .tbl-btn:hover { background: var(--paper-2); }
+  .tbl-btn.edit:hover { color: var(--teal); border-color: var(--teal); }
+  .tbl-btn.del:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── POST EDITOR ── */
+  .editor-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .editor-main { display: flex; flex-direction: column; gap: 1rem; }
+  .editor-toolbar {
+    display: flex;
+    gap: 4px;
+    padding: 8px;
+    background: var(--paper-2);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: var(--radius) var(--radius) 0 0;
+    flex-wrap: wrap;
+  }
+  .toolbar-btn {
+    padding: 5px 10px;
+    border-radius: 3px;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--mono);
+  }
+  .toolbar-btn:hover { background: white; color: var(--ink); }
+  .toolbar-sep { width: 1px; background: var(--border); margin: 2px 4px; }
+  .editor-title-input {
+    width: 100%;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+    border: none;
+    border-bottom: 2px solid var(--border);
+    padding: 1rem 0;
+    outline: none;
+    background: transparent;
+    transition: border-color var(--transition);
+  }
+  .editor-title-input:focus { border-bottom-color: var(--accent); }
+  .editor-title-input::placeholder { color: var(--paper-3); }
+  .editor-area {
+    width: 100%;
+    min-height: 400px;
+    border: 1px solid var(--border);
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 1.25rem;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-2);
+    resize: vertical;
+    outline: none;
+    transition: border-color var(--transition);
+    background: white;
+  }
+  .editor-area:focus { border-color: var(--accent); }
+  .editor-sidebar { display: flex; flex-direction: column; gap: 1rem; }
+  .editor-widget {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .editor-widget-head {
+    padding: 12px 1rem;
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-family: var(--mono);
+  }
+  .editor-widget-body { padding: 1rem; }
+  .editor-select, .editor-input-sm {
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--ink);
+    background: var(--paper);
+    outline: none;
+    margin-bottom: 8px;
+    transition: var(--transition);
+  }
+  .editor-select:focus, .editor-input-sm:focus {
+    border-color: var(--accent);
+    background: white;
+  }
+  .upload-zone {
+    border: 2px dashed var(--border-2);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    background: var(--paper);
+  }
+  .upload-zone:hover { border-color: var(--accent); background: var(--accent-light); }
+  .upload-icon { font-size: 24px; margin-bottom: 6px; }
+  .upload-text { font-size: 12px; color: var(--ink-4); line-height: 1.4; }
+  .publish-btn {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: var(--radius);
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 8px;
+  }
+  .publish-btn:hover { background: var(--ink); }
+  .draft-btn {
+    width: 100%;
+    background: transparent;
+    color: var(--ink-3);
+    border: 1px solid var(--border-2);
+    padding: 10px;
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .draft-btn:hover { background: var(--paper-2); }
+  .tags-input {
+    width: 100%;
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--ink);
+    background: var(--paper);
+    outline: none;
+    transition: var(--transition);
+  }
+  .tags-input:focus { border-color: var(--accent); background: white; }
+  .img-preview {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    display: none;
+    margin-bottom: 8px;
+  }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 0;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 24px;
+    border: 1px solid var(--border-2);
+    background: white;
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--sans);
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+  .filter-btn.cat-jobs.active { background: var(--teal); border-color: var(--teal); }
+  .filter-btn.cat-news.active { background: var(--accent); border-color: var(--accent); }
+  .filter-btn.cat-articles.active { background: var(--gold); border-color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.6);
+    padding: 4rem 0 2rem;
+    margin-top: 5rem;
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand .logo { color: white; display: block; margin-bottom: 1rem; }
+  .footer-desc { font-size: 14px; line-height: 1.6; max-width: 280px; }
+  .footer-col-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1rem;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 8px; }
+  .footer-links a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color var(--transition);
+    cursor: pointer;
+  }
+  .footer-links a:hover { color: white; }
+  .footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-family: var(--mono);
+  }
+  .footer-bottom-links { display: flex; gap: 1.5rem; }
+  .footer-bottom-links a {
+    color: rgba(255,255,255,0.3);
+    text-decoration: none;
+    transition: color var(--transition);
+    cursor: pointer;
+  }
+  .footer-bottom-links a:hover { color: white; }
+
+  /* ── ANALYTICS CHART ── */
+  .chart-container {
+    height: 200px;
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .chart-bar {
+    flex: 1;
+    background: var(--paper-3);
+    border-radius: 3px 3px 0 0;
+    position: relative;
+    transition: background var(--transition);
+    cursor: pointer;
+  }
+  .chart-bar:hover { background: var(--accent); }
+  .chart-bar-label {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    color: var(--ink-4);
+    white-space: nowrap;
+    font-family: var(--mono);
+  }
+  .chart-bar-val {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: var(--ink-4);
+    white-space: nowrap;
+    font-family: var(--mono);
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+  .chart-bar:hover .chart-bar-val { opacity: 1; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--ink);
+    color: white;
+    padding: 14px 20px;
+    border-radius: var(--radius-lg);
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    z-index: 999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 320px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { border-left: 3px solid var(--teal); }
+  .toast.error { border-left: 3px solid var(--accent); }
+
+  /* ── MOBILE ── */
+  .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--ink);
+  }
+
+  @media (max-width: 1024px) {
+    .two-col { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-main { grid-column: 1; }
+    .editor-layout { grid-template-columns: 1fr; }
+    .admin-layout { grid-template-columns: 1fr; }
+    .admin-sidebar { display: none; }
+  }
+  @media (max-width: 768px) {
+    .header-top { padding: 0 1rem; }
+    .search-bar { display: none; }
+    .mobile-menu-btn { display: block; }
+    .page-wrapper { padding: 0 1rem; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    .hero-main .hero-img { height: 280px; }
+    .hero-title { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     VIEW: PUBLIC FRONTEND
+     ═══════════════════════════════════════════════════════ -->
+<div class="view active" id="view-home">
+  <!-- Ticker -->
+  <div class="ticker-bar">
+    <div class="ticker-inner" id="ticker">
+      <span class="ticker-item">🔴 LIVE</span>
+      <span class="ticker-item">Rwanda Tech Summit 2025 opens in Kigali · </span>
+      <span class="ticker-sep">|</span>
+      <span class="ticker-item">MTN Rwanda hiring 50+ positions this month · </span>
+      <span class="ticker-sep">|</span>
+      <span class="ticker-item">New investment opportunities in East Africa · </span>
+      <span class="ticker-sep">|</span>
+      <span class="ticker-item">isôoko reaches 10,000 monthly readers · </span>
+      <span class="ticker-sep">|</span>
+      <span class="ticker-item">🔴 LIVE</span>
+      <span class="ticker-item">Rwanda Tech Summit 2025 opens in Kigali · </span>
+      <span class="ticker-sep">|</span>
+      <span class="ticker-item">MTN Rwanda hiring 50+ positions this month · </span>
+      <span class="ticker-sep">|</span>
+      <span class="ticker-item">New investment opportunities in East Africa · </span>
+      <span class="ticker-sep">|</span>
+      <span class="ticker-item">isôoko reaches 10,000 monthly readers · </span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <div>
+        <a class="logo" onclick="showView('view-home')">is<span>ô</span>oko</a>
+        <span class="logo-tagline">Discover what matters</span>
+      </div>
+      <div class="header-actions">
+        <div class="search-bar">
+          <span class="search-icon">⌕</span>
+          <input type="text" placeholder="Search articles, jobs, news…" id="search-input" oninput="handleSearch(this.value)">
+        </div>
+        <button class="btn-admin" onclick="showView('view-login')">Admin ↗</button>
+        <button class="mobile-menu-btn">☰</button>
+      </div>
+    </div>
+    <nav class="nav-bar">
+      <div class="nav-inner">
+        <button class="nav-link active" onclick="filterCategory('all', this)">All</button>
+        <button class="nav-link" onclick="filterCategory('news', this)">News</button>
+        <button class="nav-link" onclick="filterCategory('jobs', this)">Jobs</button>
+        <button class="nav-link" onclick="filterCategory('articles', this)">Articles</button>
+        <button class="nav-link" onclick="filterCategory('announcements', this)">Announcements</button>
+        <button class="nav-link" onclick="scrollToJobs()">Job Board →</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main content -->
+  <main>
+    <div class="page-wrapper">
+      <!-- Hero / Featured -->
+      <section class="hero-section" id="section-featured">
+        <div class="hero-grid" id="hero-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- Two-column layout: Posts + Sidebar -->
+      <div class="two-col">
+        <div>
+          <!-- Filter bar -->
+          <div class="filter-bar" id="filter-bar">
+            <span style="font-size:12px;font-family:var(--mono);color:var(--ink-4);letter-spacing:0.08em;text-transform:uppercase;">Filter:</span>
+            <button class="filter-btn active" onclick="filterCategory('all', this)">All Posts</button>
+            <button class="filter-btn cat-news" onclick="filterCategory('news', this)">News</button>
+            <button class="filter-btn cat-jobs" onclick="filterCategory('jobs', this)">Jobs</button>
+            <button class="filter-btn cat-articles" onclick="filterCategory('articles', this)">Articles</button>
+            <button class="filter-btn" onclick="filterCategory('announcements', this)">Announcements</button>
+          </div>
+
+          <!-- Posts grid -->
+          <div class="section-head">
+            <div class="section-head-title" id="section-label">Latest Stories</div>
+            <button class="section-see-all" onclick="filterCategory('all', null)">See all →</button>
+          </div>
+          <div class="posts-grid" id="posts-grid">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Jobs section -->
+          <div id="jobs-section" style="margin-top:3rem;">
+            <div class="section-head">
+              <div class="section-head-title">Job Board</div>
+              <button class="section-see-all" onclick="filterCategory('jobs',null)">All Jobs →</button>
+            </div>
+            <div class="job-list" id="jobs-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside>
+          <!-- Trending -->
+          <div class="sidebar-widget">
+            <div class="sidebar-title">Trending Now</div>
+            <div id="trending-list"></div>
+          </div>
+          <!-- Newsletter -->
+          <div class="sidebar-widget">
+            <div class="sidebar-title">Stay Informed</div>
+            <p style="font-size:13px;color:var(--ink-3);line-height:1.5;margin-bottom:1rem;">Get the best of isôoko delivered to your inbox. Weekly digest of top stories.</p>
+            <div class="newsletter-form">
+              <input type="email" placeholder="your@email.com">
+              <button class="btn-subscribe" onclick="showToast('✓ Subscribed! Check your inbox.','success')">Subscribe →</button>
+              <p class="newsletter-note">No spam. Unsubscribe any time.</p>
+            </div>
+          </div>
+          <!-- Categories -->
+          <div class="sidebar-widget">
+            <div class="sidebar-title">Browse Categories</div>
+            <div class="cat-links" id="sidebar-cats"></div>
+          </div>
+          <!-- About -->
+          <div class="sidebar-widget">
+            <div class="sidebar-title">About isôoko</div>
+            <p style="font-size:13px;color:var(--ink-3);line-height:1.6;">isôoko ("market" in Kinyarwanda) is your central marketplace for ideas, opportunities, and information in Rwanda and East Africa.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" onclick="showView('view-home')">is<span style="color:var(--accent-2)">ô</span>oko</a>
+          <p class="footer-desc">Rwanda's premier publishing platform for jobs, news, articles, and announcements. Connecting readers with what matters most.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigate</div>
+          <ul class="footer-links">
+            <li><a onclick="filterCategory('all',null)">All Stories</a></li>
+            <li><a onclick="filterCategory('news',null)">News</a></li>
+            <li><a onclick="filterCategory('jobs',null)">Job Board</a></li>
+            <li><a onclick="filterCategory('articles',null)">Articles</a></li>
+            <li><a onclick="filterCategory('announcements',null)">Announcements</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a>About Us</a></li>
+            <li><a>Advertise</a></li>
+            <li><a>Submit a Story</a></li>
+            <li><a>Contact</a></li>
+            <li><a onclick="showView('view-login')">Admin Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Social</div>
+          <ul class="footer-links">
+            <li><a>Twitter / X</a></li>
+            <li><a>LinkedIn</a></li>
+            <li><a>Instagram</a></li>
+            <li><a>Facebook</a></li>
+            <li><a>WhatsApp Channel</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 isôoko · Made with care in Kigali, Rwanda</span>
+        <div class="footer-bottom-links">
+          <a>Privacy</a>
+          <a>Terms</a>
+          <a>Cookies</a>
+          <a>RSS</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     VIEW: SINGLE POST
+     ═══════════════════════════════════════════════════════ -->
+<div class="view" id="view-post">
+  <!-- Header (same) -->
+  <div class="ticker-bar">
+    <div class="ticker-inner">
+      <span class="ticker-item">🔴 LIVE</span>
+      <span class="ticker-item">Rwanda Tech Summit 2025 · </span>
+      <span class="ticker-item">MTN Rwanda hiring 50+ positions · </span>
+      <span class="ticker-item">East Africa investment report released · </span>
+      <span class="ticker-item">🔴 LIVE</span>
+      <span class="ticker-item">Rwanda Tech Summit 2025 · </span>
+      <span class="ticker-item">MTN Rwanda hiring 50+ positions · </span>
+      <span class="ticker-item">East Africa investment report released · </span>
+    </div>
+  </div>
+  <header>
+    <div class="header-top">
+      <div>
+        <a class="logo" onclick="showView('view-home')">is<span>ô</span>oko</a>
+        <span class="logo-tagline">Discover what matters</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-admin" onclick="showView('view-login')">Admin ↗</button>
+      </div>
+    </div>
+    <nav class="nav-bar">
+      <div class="nav-inner">
+        <button class="nav-link" onclick="showView('view-home')">← Back to Home</button>
+        <button class="nav-link" onclick="filterCategory('news',null)">News</button>
+        <button class="nav-link" onclick="filterCategory('jobs',null)">Jobs</button>
+        <button class="nav-link" onclick="filterCategory('articles',null)">Articles</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Post hero -->
+  <div class="post-hero" id="post-hero">
+    <div class="post-hero-bg" id="post-hero-bg"></div>
+    <div class="post-hero-inner">
+      <div class="post-breadcrumb">
+        <span onclick="showView('view-home')">Home</span>
+        <span>›</span>
+        <span id="post-breadcrumb-cat">Category</span>
+        <span>›</span>
+        <span style="opacity:0.7" id="post-breadcrumb-title">Post Title</span>
+      </div>
+      <div class="post-cat-badge" id="post-cat-badge">Category</div>
+      <h1 class="post-hero-title" id="post-title">Post Title</h1>
+      <div class="post-meta-row">
+        <div class="post-author-info">
+          <div class="post-author-img" id="post-author-avatar">A</div>
+          <div>
+            <div style="color:rgba(255,255,255,0.85);font-weight:500;font-size:14px" id="post-author-name">Author</div>
+            <div style="font-size:12px" id="post-date">Date</div>
+          </div>
+        </div>
+        <span id="post-read-time">5 min read</span>
+        <span id="post-views-count">0 views</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article body -->
+  <div class="page-wrapper">
+    <div class="two-col">
+      <div>
+        <div class="post-article" style="padding:3rem 0">
+          <p class="post-lead" id="post-lead"></p>
+          <div class="post-body" id="post-body"></div>
+          <div class="post-tags" id="post-tags"></div>
+          <div class="share-bar" style="margin-top:2rem">
+            <span class="share-label">Share this story:</span>
+            <button class="share-btn" onclick="showToast('Link copied to clipboard!','success')">Copy Link</button>
+            <button class="share-btn">Twitter</button>
+            <button class="share-btn">LinkedIn</button>
+            <button class="share-btn">WhatsApp</button>
+          </div>
+        </div>
+        <div class="related-posts">
+          <div class="related-title">More Stories</div>
+          <div class="posts-grid" id="related-posts-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))"></div>
+        </div>
+      </div>
+      <aside style="padding-top:3rem">
+        <div class="sidebar-widget">
+          <div class="sidebar-title">Trending Now</div>
+          <div id="post-trending-list"></div>
+        </div>
+        <div class="sidebar-widget">
+          <div class="sidebar-title">Stay Informed</div>
+          <p style="font-size:13px;color:var(--ink-3);line-height:1.5;margin-bottom:1rem;">Weekly digest of top stories.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="your@email.com">
+            <button class="btn-subscribe" onclick="showToast('✓ Subscribed!','success')">Subscribe →</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-bottom" style="border-top:none;padding-top:0">
+        <span>© 2025 isôoko · Made with care in Kigali, Rwanda</span>
+        <div class="footer-bottom-links">
+          <a>Privacy</a><a>Terms</a><a onclick="showView('view-home')">Home</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     VIEW: ADMIN LOGIN
+     ═══════════════════════════════════════════════════════ -->
+<div class="view" id="view-login">
+  <div class="auth-view">
+    <div class="auth-bg"></div>
+    <div class="auth-card">
+      <div class="auth-logo">is<span>ô</span>oko</div>
+      <div class="auth-subtitle">Admin Dashboard Access</div>
+      <div class="auth-error" id="auth-error">Invalid email or password. Please try again.</div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" id="login-email" placeholder="admin@isooko.rw" value="admin@isooko.rw">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" id="login-password" placeholder="••••••••" value="admin123">
+      </div>
+      <button class="btn-login" onclick="handleLogin()">Sign In →</button>
+      <p style="text-align:center;font-size:12px;color:var(--ink-4);margin-top:1.5rem;font-family:var(--mono)">Demo: admin@isooko.rw / admin123</p>
+      <p style="text-align:center;font-size:12px;margin-top:0.5rem">
+        <a onclick="showView('view-home')" style="color:var(--ink-3);cursor:pointer;font-size:13px">← Return to site</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     VIEW: ADMIN DASHBOARD
+     ═══════════════════════════════════════════════════════ -->
+<div class="view" id="view-admin">
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-logo">
+        <span class="admin-logo-text">is<span>ô</span>oko</span>
+        <span class="admin-logo-sub">Admin Console</span>
+      </div>
+      <nav class="admin-nav">
+        <div class="admin-nav-section">Overview</div>
+        <button class="admin-nav-item active" onclick="adminTab('overview', this)">
+          <span class="nav-icon">◼</span> Dashboard
+        </button>
+        <button class="admin-nav-item" onclick="adminTab('analytics', this)">
+          <span class="nav-icon">◈</span> Analytics
+        </button>
+        <div class="admin-nav-section">Content</div>
+        <button class="admin-nav-item" onclick="adminTab('posts', this)">
+          <span class="nav-icon">◉</span> All Posts
+          <span class="badge" id="posts-badge">0</span>
+        </button>
+        <button class="admin-nav-item" onclick="adminTab('editor', this)">
+          <span class="nav-icon">✦</span> New Post
+        </button>
+        <button class="admin-nav-item" onclick="adminTab('categories', this)">
+          <span class="nav-icon">◈</span> Categories
+        </button>
+        <button class="admin-nav-item" onclick="adminTab('media', this)">
+          <span class="nav-icon">◻</span> Media
+        </button>
+        <div class="admin-nav-section">System</div>
+        <button class="admin-nav-item" onclick="adminTab('settings', this)">
+          <span class="nav-icon">⊙</span> Settings
+        </button>
+        <button class="admin-nav-item" onclick="showView('view-home')">
+          <span class="nav-icon">←</span> View Site
+        </button>
+      </nav>
+      <div class="admin-user">
+        <div class="admin-avatar">A</div>
+        <div>
+          <div class="admin-user-name">Admin User</div>
+          <div class="admin-user-role">Super Administrator</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+      <!-- Dashboard Overview -->
+      <div id="tab-overview">
+        <div class="admin-topbar">
+          <div>
+            <div class="admin-page-title">Dashboard</div>
+            <div class="admin-page-sub">Welcome back! Here's what's happening on isôoko.</div>
+          </div>
+          <div class="admin-actions">
+            <button class="btn-outline" onclick="adminTab('editor',null)">+ New Post</button>
+          </div>
+        </div>
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <div class="admin-card-title">Recent Posts</div>
+            <button class="btn-outline" style="font-size:12px;padding:6px 14px" onclick="adminTab('posts',null)">View All</button>
+          </div>
+          <table class="admin-table" id="recent-posts-table"></table>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <div class="admin-card-title">Traffic This Week</div>
+          </div>
+          <div class="chart-container" id="chart-container"></div>
+          <div style="height:24px"></div>
+        </div>
+      </div>
+
+      <!-- Analytics -->
+      <div id="tab-analytics" style="display:none">
+        <div class="admin-topbar">
+          <div>
+            <div class="admin-page-title">Analytics</div>
+            <div class="admin-page-sub">Performance metrics for your content.</div>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card posts">
+            <div class="stat-icon">👁</div>
+            <div class="stat-value">24.8K</div>
+            <div class="stat-label">Total Page Views</div>
+            <div class="stat-change up">↑ 18% vs last month</div>
+          </div>
+          <div class="stat-card jobs">
+            <div class="stat-icon">⏱</div>
+            <div class="stat-value">3:42</div>
+            <div class="stat-label">Avg. Time on Page</div>
+            <div class="stat-change up">↑ 8% vs last month</div>
+          </div>
+          <div class="stat-card views">
+            <div class="stat-icon">↗</div>
+            <div class="stat-value">68%</div>
+            <div class="stat-label">Returning Visitors</div>
+            <div class="stat-change up">↑ 4% vs last month</div>
+          </div>
+          <div class="stat-card users">
+            <div class="stat-icon">📍</div>
+            <div class="stat-value">12</div>
+            <div class="stat-label">Traffic Sources</div>
+            <div class="stat-change up">↑ 3 new sources</div>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head"><div class="admin-card-title">Top Performing Posts</div></div>
+          <table class="admin-table">
+            <thead><tr><th>Title</th><th>Category</th><th>Views</th><th>Read Rate</th><th>Published</th></tr></thead>
+            <tbody id="analytics-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- All Posts -->
+      <div id="tab-posts" style="display:none">
+        <div class="admin-topbar">
+          <div>
+            <div class="admin-page-title">All Posts</div>
+            <div class="admin-page-sub" id="posts-count-label">Loading...</div>
+          </div>
+          <div class="admin-actions">
+            <button class="btn-primary" onclick="adminTab('editor',null)">+ New Post</button>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <div style="display:flex;gap:8px;align-items:center">
+              <input type="text" placeholder="Search posts..." style="font-family:var(--sans);font-size:13px;padding:7px 12px;border:1px solid var(--border);border-radius:var(--radius);outline:none;color:var(--ink);background:var(--paper);width:220px" id="admin-search" oninput="filterAdminPosts(this.value)">
+              <select style="font-family:var(--sans);font-size:13px;padding:7px 12px;border:1px solid var(--border);border-radius:var(--radius);outline:none;color:var(--ink);background:var(--paper)" id="admin-cat-filter" onchange="filterAdminPosts()">
+                <option value="">All Categories</option>
+                <option value="news">News</option>
+                <option value="jobs">Jobs</option>
+                <option value="articles">Articles</option>
+                <option value="announcements">Announcements</option>
+              </select>
+            </div>
+          </div>
+          <table class="admin-table">
+            <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Views</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody id="admin-posts-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Editor -->
+      <div id="tab-editor" style="display:none">
+        <div class="admin-topbar">
+          <div>
+            <div class="admin-page-title" id="editor-mode-title">New Post</div>
+            <div class="admin-page-sub">Write and publish content to isôoko.</div>
+          </div>
+          <div class="admin-actions">
+            <button class="btn-outline" onclick="adminTab('posts',null)">Cancel</button>
+          </div>
+        </div>
+        <div class="editor-layout">
+          <div class="editor-main">
+            <input class="editor-title-input" type="text" placeholder="Post title…" id="editor-title" maxlength="200">
+            <div>
+              <div class="editor-toolbar">
+                <button class="toolbar-btn" onclick="insertFormat('bold')"><strong>B</strong></button>
+                <button class="toolbar-btn" onclick="insertFormat('italic')"><em>I</em></button>
+                <button class="toolbar-btn" onclick="insertFormat('h2')">H2</button>
+                <button class="toolbar-btn" onclick="insertFormat('h3')">H3</button>
+                <div class="toolbar-sep"></div>
+                <button class="toolbar-btn" onclick="insertFormat('quote')">❝</button>
+                <button class="toolbar-btn" onclick="insertFormat('ul')">• List</button>
+                <button class="toolbar-btn" onclick="insertFormat('ol')"># List</button>
+                <div class="toolbar-sep"></div>
+                <button class="toolbar-btn" onclick="insertFormat('link')">Link</button>
+                <button class="toolbar-btn" onclick="insertFormat('hr')">——</button>
+                <div class="toolbar-sep"></div>
+                <span style="font-size:12px;color:var(--ink-4);font-family:var(--mono);padding:0 8px;align-self:center">Markdown supported</span>
+              </div>
+              <textarea class="editor-area" id="editor-content" placeholder="Start writing your story here… Use ## for headings, **bold**, *italic*, > for blockquotes."></textarea>
+            </div>
+            <div style="font-size:12px;color:var(--ink-4);font-family:var(--mono);padding:4px 0" id="word-count">0 words · 0 min read</div>
+          </div>
+          <div class="editor-sidebar">
+            <div class="editor-widget">
+              <div class="editor-widget-head">Publish</div>
+              <div class="editor-widget-body">
+                <button class="publish-btn" onclick="savePost('published')">Publish Now</button>
+                <button class="draft-btn" onclick="savePost('draft')">Save as Draft</button>
+                <div style="height:12px"></div>
+                <label style="font-size:11px;font-family:var(--mono);letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-4);display:block;margin-bottom:5px">Schedule for</label>
+                <input type="datetime-local" class="editor-input-sm" id="editor-schedule">
+                <button class="draft-btn" onclick="savePost('scheduled')" style="margin-top:0">Schedule →</button>
+              </div>
+            </div>
+            <div class="editor-widget">
+              <div class="editor-widget-head">Category & Status</div>
+              <div class="editor-widget-body">
+                <label style="font-size:11px;font-family:var(--mono);letter-spacing:0.06em;color:var(--ink-4);display:block;margin-bottom:5px">Category</label>
+                <select class="editor-select" id="editor-category">
+                  <option value="">Select category</option>
+                  <option value="news">News</option>
+                  <option value="jobs">Jobs</option>
+                  <option value="articles">Articles</option>
+                  <option value="announcements">Announcements</option>
+                </select>
+                <label style="font-size:11px;font-family:var(--mono);letter-spacing:0.06em;color:var(--ink-4);display:block;margin-bottom:5px">Excerpt</label>
+                <textarea class="editor-area" id="editor-excerpt" style="min-height:80px;font-size:13px;border-radius:var(--radius)" placeholder="Short description for previews…"></textarea>
+              </div>
+            </div>
+            <div class="editor-widget">
+              <div class="editor-widget-head">Featured Image</div>
+              <div class="editor-widget-body">
+                <img class="img-preview" id="img-preview-el" alt="Preview">
+                <div class="upload-zone" onclick="document.getElementById('img-upload').click()">
+                  <div class="upload-icon">↑</div>
+                  <div class="upload-text">Click to upload image<br>JPG, PNG, WebP · Max 5MB</div>
+                </div>
+                <input type="file" id="img-upload" accept="image/*" style="display:none" onchange="handleImageUpload(event)">
+                <input type="text" class="editor-input-sm" id="editor-img-url" placeholder="Or paste image URL…" style="margin-top:8px" oninput="previewFromUrl(this.value)">
+              </div>
+            </div>
+            <div class="editor-widget">
+              <div class="editor-widget-head">Tags & SEO</div>
+              <div class="editor-widget-body">
+                <label style="font-size:11px;font-family:var(--mono);letter-spacing:0.06em;color:var(--ink-4);display:block;margin-bottom:5px">Tags (comma separated)</label>
+                <input type="text" class="tags-input" id="editor-tags" placeholder="rwanda, tech, jobs…">
+                <label style="font-size:11px;font-family:var(--mono);letter-spacing:0.06em;color:var(--ink-4);display:block;margin-top:10px;margin-bottom:5px">SEO Title</label>
+                <input type="text" class="editor-input-sm" id="editor-seo-title" placeholder="SEO optimized title">
+                <label style="font-size:11px;font-family:var(--mono);letter-spacing:0.06em;color:var(--ink-4);display:block;margin-top:6px;margin-bottom:5px">Meta Description</label>
+                <textarea class="editor-area" id="editor-meta-desc" style="min-height:60px;font-size:13px;border-radius:var(--radius)" placeholder="160 character description for search engines…"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div id="tab-categories" style="display:none">
+        <div class="admin-topbar">
+          <div>
+            <div class="admin-page-title">Categories</div>
+            <div class="admin-page-sub">Manage content categories.</div>
+          </div>
+          <div class="admin-actions">
+            <button class="btn-primary" onclick="addCategory()">+ Add Category</button>
+          </div>
+        </div>
+        <div class="admin-card">
+          <table class="admin-table">
+            <thead><tr><th>Name</th><th>Slug</th><th>Posts</th><th>Color</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>News</strong></td><td><code style="font-family:var(--mono);background:var(--paper-2);padding:2px 6px;border-radius:3px;font-size:12px">news</code></td>
+                <td id="cat-news-count">–</td>
+                <td><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-right:6px"></span>Accent Red</td>
+                <td><div class="table-actions"><button class="tbl-btn edit">Edit</button><button class="tbl-btn del">Delete</button></div></td>
+              </tr>
+              <tr>
+                <td><strong>Jobs</strong></td><td><code style="font-family:var(--mono);background:var(--paper-2);padding:2px 6px;border-radius:3px;font-size:12px">jobs</code></td>
+                <td id="cat-jobs-count">–</td>
+                <td><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--teal);margin-right:6px"></span>Teal</td>
+                <td><div class="table-actions"><button class="tbl-btn edit">Edit</button><button class="tbl-btn del">Delete</button></div></td>
+              </tr>
+              <tr>
+                <td><strong>Articles</strong></td><td><code style="font-family:var(--mono);background:var(--paper-2);padding:2px 6px;border-radius:3px;font-size:12px">articles</code></td>
+                <td id="cat-articles-count">–</td>
+                <td><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--gold);margin-right:6px"></span>Gold</td>
+                <td><div class="table-actions"><button class="tbl-btn edit">Edit</button><button class="tbl-btn del">Delete</button></div></td>
+              </tr>
+              <tr>
+                <td><strong>Announcements</strong></td><td><code style="font-family:var(--mono);background:var(--paper-2);padding:2px 6px;border-radius:3px;font-size:12px">announcements</code></td>
+                <td id="cat-announcements-count">–</td>
+                <td><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#6b3fa0;margin-right:6px"></span>Purple</td>
+                <td><div class="table-actions"><button class="tbl-btn edit">Edit</button><button class="tbl-btn del">Delete</button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Media -->
+      <div id="tab-media" style="display:none">
+        <div class="admin-topbar">
+          <div>
+            <div class="admin-page-title">Media Library</div>
+            <div class="admin-page-sub">Manage uploaded images and files.</div>
+          </div>
+          <div class="admin-actions">
+            <button class="btn-primary" onclick="showToast('Upload feature available in production build','success')">Upload Media</button>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head"><div class="admin-card-title">Uploaded Media</div></div>
+          <div style="padding:1.5rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem" id="media-grid"></div>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div id="tab-settings" style="display:none">
+        <div class="admin-topbar">
+          <div>
+            <div class="admin-page-title">Settings</div>
+            <div class="admin-page-sub">Configure your isôoko platform.</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+          <div class="admin-card">
+            <div class="admin-card-head"><div class="admin-card-title">Site Settings</div></div>
+            <div style="padding:1.5rem;display:flex;flex-direction:column;gap:1rem">
+              <div class="form-group">
+                <label class="form-label">Site Name</label>
+                <input class="form-input" value="isôoko" type="text">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tagline</label>
+                <input class="form-input" value="Discover what matters" type="text">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Site URL</label>
+                <input class="form-input" value="https://isooko.rw" type="text">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Admin Email</label>
+                <input class="form-input" value="admin@isooko.rw" type="email">
+              </div>
+              <button class="btn-primary" onclick="showToast('Settings saved successfully!','success')">Save Settings</button>
+            </div>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-head"><div class="admin-card-title">Admin Account</div></div>
+            <div style="padding:1.5rem;display:flex;flex-direction:column;gap:1rem">
+              <div class="form-group">
+                <label class="form-label">Display Name</label>
+                <input class="form-input" value="Admin User" type="text">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input class="form-input" value="admin@isooko.rw" type="email">
+              </div>
+              <div class="form-group">
+                <label class="form-label">New Password</label>
+                <input class="form-input" placeholder="Leave blank to keep current" type="password">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Confirm Password</label>
+                <input class="form-input" placeholder="Confirm new password" type="password">
+              </div>
+              <button class="btn-primary" onclick="showToast('Account updated!','success')">Update Account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════
+// DATA STORE — simulates backend database
+// ════════════════════════════════════════════════════════
+let posts = [
+  {
+    id: 1, title: "Rwanda's Tech Sector Surges: 40% Growth in Startup Funding",
+    category: 'news', status: 'published',
+    excerpt: "Rwanda's technology ecosystem has seen unprecedented growth in 2025, with international investors pouring capital into Kigali-based startups across fintech, agritech, and healthtech sectors.",
+    content: `## A New Era for Rwanda's Tech Scene
+
+The numbers tell a compelling story. Rwanda's startup ecosystem attracted over $180 million in funding in the first half of 2025, a **40% increase** from the same period last year.
+
+> "Rwanda has become the startup capital of East Africa. The government's forward-thinking policies and the quality of local talent have created a perfect storm for innovation." — Sarah Kimani, Partner at AfricaVentures
+
+## Key Growth Areas
+
+The funding surge spans several critical sectors:
+
+- **Fintech**: Mobile payment solutions and digital banking reaching rural communities
+- **Agritech**: AI-powered crop monitoring and precision agriculture tools  
+- **Healthtech**: Telemedicine platforms connecting remote patients with urban specialists
+
+## Government Support
+
+President Kagame's Vision 2050 continues to drive investment in digital infrastructure. The newly announced Rwanda Digital Acceleration Program will invest $50 million in broadband connectivity across all 30 districts.
+
+## Looking Ahead
+
+Industry analysts predict Rwanda's tech sector will employ over 100,000 professionals by 2027, making it a significant driver of the country's economic transformation.
+
+---
+
+*This story will be updated as new funding announcements emerge.*`,
+    author: 'Amara Nkosi', date: 'Jan 15, 2025',
+    image: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80',
+    tags: ['technology', 'investment', 'rwanda', 'startup'], views: 3420, readTime: 5,
+    featured: true
+  },
+  {
+    id: 2, title: "Senior Software Engineer — MTN Rwanda",
+    category: 'jobs', status: 'published',
+    excerpt: "MTN Rwanda is looking for a talented Senior Software Engineer to join our growing digital team in Kigali. Competitive salary and benefits package.",
+    content: `## About the Role
+
+MTN Rwanda is seeking an experienced **Senior Software Engineer** to lead development of our next-generation mobile financial services platform.
+
+## Responsibilities
+
+- Design and implement scalable backend services using Node.js and Python
+- Lead technical architecture decisions for new product features
+- Mentor junior engineers and conduct code reviews
+- Collaborate with product and design teams on feature development
+- Ensure 99.9% uptime for critical payment infrastructure
+
+## Requirements
+
+- 5+ years of professional software development experience
+- Strong proficiency in JavaScript/TypeScript, Python, or Java
+- Experience with cloud platforms (AWS, GCP, or Azure)
+- Knowledge of RESTful APIs and microservices architecture
+- Experience with distributed systems and high-availability design
+
+## Nice to Have
+
+- Experience in fintech or mobile money platforms
+- Familiarity with USSD and SMS gateway integrations
+- French language skills
+
+## Package
+
+- **Salary**: RWF 2,500,000 – 3,800,000/month
+- Health insurance (family cover)
+- Annual performance bonus (15-25%)
+- Professional development budget
+- Remote work options (2 days/week)
+
+## How to Apply
+
+Send your CV and a brief cover letter to careers@mtn.rw with subject line "Senior SE Application".`,
+    author: 'MTN Rwanda HR', date: 'Jan 12, 2025',
+    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80',
+    tags: ['engineering', 'mtn', 'kigali', 'fulltime'], views: 1890,
+    company: 'MTN Rwanda', location: 'Kigali', type: 'Full-time', salary: 'RWF 2.5M–3.8M/mo', deadline: 'Jan 31, 2025', urgent: true, featured: false
+  },
+  {
+    id: 3, title: "The Rise of Kinyarwanda Digital Literature: New Voices in East African Publishing",
+    category: 'articles', status: 'published',
+    excerpt: "A new generation of Rwandan writers is embracing digital platforms to share stories in Kinyarwanda, creating a renaissance for indigenous language literature.",
+    content: `## Literature Finds New Channels
+
+Something remarkable is happening in Rwanda's literary landscape. A new generation of writers—many of them under 30—are bypassing traditional publishing gatekeepers and taking their work directly to readers through WhatsApp channels, Telegram groups, and local digital platforms.
+
+> "We don't need to wait for a publisher in Nairobi or London to validate our stories. We have our own platforms, our own readers, and our own voices." — Diane Mukamana, author and digital publisher
+
+## The WhatsApp Chapter
+
+What started as informal story-sharing in family groups has evolved into structured serialized fiction. Writers like Jean-Baptiste Nsengimana publish weekly chapters to audiences exceeding 5,000 readers, with each installment sparking lively discussion.
+
+## Language as Identity
+
+The choice to write in Kinyarwanda is deliberate and political. These writers are reclaiming narrative space that has long been occupied by English and French literature.
+
+## Challenges Remain
+
+Monetization remains elusive. Most writers rely on voluntary contributions or speaking engagements. Without sustainable income models, the movement's longevity is uncertain.
+
+## The Path Forward
+
+Platforms like isôoko are beginning to offer dedicated spaces for Kinyarwanda content, and several writers are exploring audiobook and podcast formats to reach non-reading audiences.`,
+    author: 'Celestine Uwase', date: 'Jan 10, 2025',
+    image: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80',
+    tags: ['culture', 'literature', 'kinyarwanda', 'publishing'], views: 2100, featured: false
+  },
+  {
+    id: 4, title: "Government Launches RWF 5 Billion SME Support Fund",
+    category: 'announcements', status: 'published',
+    excerpt: "The Ministry of Trade and Industry officially announces a new fund to support small and medium enterprises across Rwanda, targeting 10,000 businesses by 2026.",
+    content: `## Official Announcement
+
+The Government of Rwanda, through the Ministry of Trade and Industry, has officially launched a **RWF 5 Billion SME Support Fund** aimed at accelerating the growth of small and medium enterprises nationwide.
+
+## Eligibility Criteria
+
+- Registered Rwandan business (active for minimum 12 months)
+- Annual turnover between RWF 1M and RWF 500M
+- Minimum 3 full-time employees
+- Sector-agnostic (priority given to agriculture, manufacturing, and services)
+
+## Available Support
+
+Businesses can access:
+
+1. **Grants** of up to RWF 5M (non-repayable)
+2. **Low-interest loans** at 8% per annum (vs market rate of 16-18%)
+3. **Business mentorship** from certified advisors
+4. **Market linkage** support for export-ready businesses
+
+## Application Process
+
+Applications open **February 1, 2025** through the BRD Digital Portal at brd.rw/sme-fund.
+
+The Ministry encourages women-led and youth-led businesses to apply, with 40% of the fund reserved for these groups.
+
+## Timeline
+
+- Applications open: February 1, 2025
+- Review period: February–March 2025
+- Disbursement begins: April 2025`,
+    author: 'Ministry of Trade', date: 'Jan 8, 2025',
+    image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80',
+    tags: ['government', 'business', 'sme', 'fund'], views: 4200, featured: true
+  },
+  {
+    id: 5, title: "Project Manager — Rwanda Development Board",
+    category: 'jobs', status: 'published',
+    excerpt: "RDB seeks an experienced Project Manager to oversee strategic investment promotion initiatives across priority sectors.",
+    content: `## About RDB
+
+The Rwanda Development Board (RDB) is the government agency charged with driving economic growth through investment promotion, business development and private sector development.
+
+## The Role
+
+We are looking for a dynamic Project Manager to lead cross-functional teams driving investment attraction in the technology, tourism, and financial services sectors.
+
+## Key Responsibilities
+
+- Develop and manage project plans for strategic investment initiatives
+- Coordinate with international investors and government stakeholders
+- Prepare high-quality reports and presentations for executive leadership
+- Track KPIs and ensure project milestones are achieved
+
+## Qualifications
+
+- Bachelor's degree in Business, Economics, or related field (Master's preferred)
+- PMP or PRINCE2 certification is an advantage
+- 5+ years project management experience
+- Excellent written and spoken English and French
+- Experience working with international organizations`,
+    author: 'RDB HR Team', date: 'Jan 6, 2025',
+    image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&q=80',
+    tags: ['management', 'rdb', 'kigali'], views: 980,
+    company: 'Rwanda Development Board', location: 'Kigali', type: 'Full-time', salary: 'Competitive', deadline: 'Feb 15, 2025', urgent: false, featured: false
+  },
+  {
+    id: 6, title: "East Africa Climate Report 2025: What Farmers Need to Know",
+    category: 'news', status: 'published',
+    excerpt: "A new regional climate report warns of changing rainfall patterns and provides actionable guidance for Rwanda's agricultural communities.",
+    content: `## The Climate Challenge
+
+A comprehensive new report from the East Africa Climate Consortium paints a sobering picture: Rwanda's rainfall patterns are shifting, with the long rains arriving 2-3 weeks later than historical averages and total annual precipitation declining by 8% over the past decade.
+
+## Impacts on Agriculture
+
+For Rwanda's predominantly agricultural population, these changes have direct economic consequences. Maize yields in the Western Province have declined 15% in climate-stressed years.
+
+## Adaptation Strategies
+
+The report recommends:
+
+- **Drought-resistant varieties**: New cassava and bean cultivars adapted to drier conditions
+- **Rainwater harvesting**: Simple catchment systems can buffer against dry spells  
+- **Agroforestry**: Tree cover reduces moisture loss and provides income diversification
+- **Crop insurance**: New microinsurance products specifically designed for smallholders
+
+## Government Response
+
+The Ministry of Agriculture's Climate-Smart Agriculture program will train 100,000 farmers in adaptation techniques over the next two years.`,
+    author: 'Environment Desk', date: 'Jan 5, 2025',
+    image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80',
+    tags: ['climate', 'agriculture', 'environment', 'eastafrica'], views: 1650, featured: false
+  }
+];
+
+let editingPostId = null;
+let currentFilter = 'all';
+
+// ════════════════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════════════════
+function showView(viewId) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(viewId).classList.add('active');
+  window.scrollTo(0, 0);
+  if (viewId === 'view-home') renderHome();
+  if (viewId === 'view-admin') renderAdminDashboard();
+}
+
+function filterCategory(cat, btn) {
+  currentFilter = cat;
+  if (btn) {
+    document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.filter-btn').forEach(el => el.classList.remove('active'));
+    if (btn.classList.contains('nav-link')) btn.classList.add('active');
+    if (btn.classList.contains('filter-btn')) btn.classList.add('active');
+  }
+  renderPostsGrid();
+  const label = document.getElementById('section-label');
+  const labels = { all: 'Latest Stories', news: 'News', jobs: 'Jobs', articles: 'Articles', announcements: 'Announcements' };
+  if (label) label.textContent = labels[cat] || 'Stories';
+  showView('view-home');
+}
+
+function scrollToJobs() {
+  showView('view-home');
+  setTimeout(() => {
+    const el = document.getElementById('jobs-section');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }, 100);
+}
+
+// ════════════════════════════════════════════════════════
+// RENDER HOME
+// ════════════════════════════════════════════════════════
+function renderHome() {
+  renderHero();
+  renderPostsGrid();
+  renderJobs();
+  renderTrending();
+  renderSidebarCats();
+}
+
+function renderHero() {
+  const featured = posts.filter(p => p.featured && p.status === 'published');
+  const main = featured[0] || posts[0];
+  const side1 = featured[1] || posts[1];
+  const side2 = posts.find(p => p !== main && p !== side1) || posts[2];
+  const grid = document.getElementById('hero-grid');
+  if (!grid) return;
+  grid.innerHTML = `
+    <div class="hero-main" onclick="openPost(${main.id})">
+      <img class="hero-img" src="${main.image || 'https://images.unsplash.com/photo-1519406596751-0a3ccc4937fe?w=800&q=80'}" alt="" loading="lazy">
+      <div class="hero-content">
+        <span class="hero-cat">${main.category}</span>
+        <h2 class="hero-title">${main.title}</h2>
+        <p class="hero-excerpt">${main.excerpt}</p>
+        <div class="hero-meta">
+          <span>By ${main.author}</span>
+          <span>·</span>
+          <span>${main.date}</span>
+          <span>·</span>
+          <span>${(main.views || 0).toLocaleString()} views</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-side" onclick="openPost(${side1.id})">
+      <img class="hero-side-img" src="${side1.image || 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80'}" alt="" loading="lazy">
+      <div class="hero-side-content">
+        <div class="hero-side-cat">${side1.category}</div>
+        <div class="hero-side-title">${side1.title}</div>
+        <div class="hero-side-date">${side1.date}</div>
+      </div>
+    </div>
+    <div class="hero-side" onclick="openPost(${side2.id})">
+      <img class="hero-side-img" src="${side2.image || 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80'}" alt="" loading="lazy">
+      <div class="hero-side-content">
+        <div class="hero-side-cat">${side2.category}</div>
+        <div class="hero-side-title">${side2.title}</div>
+        <div class="hero-side-date">${side2.date}</div>
+      </div>
+    </div>
+  `;
+}
+
+function catClass(cat) {
+  const map = { jobs: 'cat-jobs', articles: 'cat-articles', news: 'cat-news', announcements: 'cat-announcements' };
+  return map[cat] || '';
+}
+
+function renderPostsGrid() {
+  const grid = document.getElementById('posts-grid');
+  if (!grid) return;
+  let filtered = posts.filter(p => p.status === 'published');
+  if (currentFilter !== 'all') filtered = filtered.filter(p => p.category === currentFilter);
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--ink-4);font-family:var(--serif);font-size:20px">No posts found.</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(p => `
+    <article class="post-card" onclick="openPost(${p.id})">
+      <img class="post-card-img" src="${p.image || 'https://images.unsplash.com/photo-1519406596751-0a3ccc4937fe?w=600&q=80'}" alt="" loading="lazy">
+      <div class="post-card-body">
+        <span class="post-card-cat ${catClass(p.category)}">${p.category}</span>
+        <h3 class="post-card-title">${p.title}</h3>
+        <p class="post-card-excerpt">${p.excerpt}</p>
+        <div class="post-card-meta">
+          <span>${p.date} · ${p.author}</span>
+          <div class="post-card-views">
+            <span>◎ ${(p.views || 0).toLocaleString()}</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderJobs() {
+  const list = document.getElementById('jobs-list');
+  if (!list) return;
+  const jobs = posts.filter(p => p.category === 'jobs' && p.status === 'published');
+  list.innerHTML = jobs.map(j => `
+    <div class="job-card" onclick="openPost(${j.id})">
+      <div class="job-logo">${j.company ? j.company[0] : '🏢'}</div>
+      <div class="job-info">
+        <div class="job-title">${j.title}</div>
+        <div class="job-company">${j.company || 'Company'} · ${j.location || 'Kigali'}</div>
+        <div class="job-tags">
+          <span class="job-tag type">${j.type || 'Full-time'}</span>
+          ${j.urgent ? '<span class="job-tag urgent">Urgent</span>' : ''}
+          ${(j.tags || []).slice(0,2).map(t => `<span class="job-tag">${t}</span>`).join('')}
+        </div>
+      </div>
+      <div class="job-right">
+        <div class="job-deadline">Deadline: ${j.deadline || 'Open'}</div>
+        <div class="job-salary">${j.salary || 'Competitive'}</div>
+      </div>
+    </div>
+  `).join('') || '<p style="color:var(--ink-4);font-size:14px;padding:1rem">No job listings available.</p>';
+}
+
+function renderTrending() {
+  const lists = ['trending-list', 'post-trending-list'];
+  const sorted = [...posts].filter(p => p.status==='published').sort((a,b) => (b.views||0)-(a.views||0)).slice(0,5);
+  lists.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = sorted.map((p, i) => `
+      <div class="trending-item" onclick="openPost(${p.id})">
+        <span class="trending-num">0${i+1}</span>
+        <div>
+          <div class="trending-title">${p.title}</div>
+          <div class="trending-meta">${p.category} · ${(p.views||0).toLocaleString()} views</div>
+        </div>
+      </div>
+    `).join('');
+  });
+}
+
+function renderSidebarCats() {
+  const el = document.getElementById('sidebar-cats');
+  if (!el) return;
+  const cats = ['news', 'jobs', 'articles', 'announcements'];
+  el.innerHTML = cats.map(c => {
+    const count = posts.filter(p => p.category === c && p.status === 'published').length;
+    return `<div class="cat-link-item" onclick="filterCategory('${c}',null)"><span style="text-transform:capitalize">${c}</span><span class="cat-count">${count}</span></div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════════════
+// OPEN SINGLE POST
+// ════════════════════════════════════════════════════════
+function openPost(id) {
+  const post = posts.find(p => p.id === id);
+  if (!post) return;
+  post.views = (post.views || 0) + 1;
+
+  document.getElementById('post-title').textContent = post.title;
+  document.getElementById('post-breadcrumb-cat').textContent = post.category;
+  document.getElementById('post-breadcrumb-title').textContent = post.title.substring(0,40) + '...';
+  document.getElementById('post-cat-badge').textContent = post.category;
+  document.getElementById('post-author-name').textContent = post.author || 'isôoko Editorial';
+  document.getElementById('post-date').textContent = post.date;
+  document.getElementById('post-read-time').textContent = `${post.readTime || Math.ceil((post.content||'').split(' ').length / 200)} min read`;
+  document.getElementById('post-views-count').textContent = `${post.views.toLocaleString()} views`;
+  document.getElementById('post-author-avatar').textContent = (post.author || 'A')[0];
+  if (post.image) {
+    document.getElementById('post-hero-bg').style.backgroundImage = `url(${post.image})`;
+  }
+
+  const sentences = post.content ? post.content.split('\n\n').filter(s => !s.startsWith('#') && !s.startsWith('>') && s.length > 20) : [];
+  document.getElementById('post-lead').textContent = sentences[0] || post.excerpt || '';
+
+  const bodyEl = document.getElementById('post-body');
+  bodyEl.innerHTML = renderMarkdown(post.content || '');
+
+  const tagsEl = document.getElementById('post-tags');
+  tagsEl.innerHTML = (post.tags || []).map(t => `<button class="post-tag">#${t}</button>`).join('');
+
+  renderRelated(post);
+  renderTrending();
+  showView('view-post');
+}
+
+function renderMarkdown(md) {
+  return md
+    .split('\n\n').map(block => {
+      if (block.startsWith('## ')) return `<h2>${block.slice(3)}</h2>`;
+      if (block.startsWith('### ')) return `<h3>${block.slice(4)}</h3>`;
+      if (block.startsWith('> ')) return `<blockquote>${block.slice(2)}</blockquote>`;
+      if (block.startsWith('- ') || block.startsWith('* ')) {
+        const items = block.split('\n').filter(l => l.startsWith('- ')||l.startsWith('* ')).map(l => `<li>${l.slice(2).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</li>`);
+        return `<ul>${items.join('')}</ul>`;
+      }
+      if (block.match(/^\d+\./)) {
+        const items = block.split('\n').filter(l => l.match(/^\d+\./)).map(l => `<li>${l.replace(/^\d+\.\s*/,'')}</li>`);
+        return `<ol>${items.join('')}</ol>`;
+      }
+      if (block === '---') return '<hr style="border:none;border-top:1px solid var(--border);margin:2rem 0">';
+      return `<p>${block.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>')}</p>`;
+    }).join('');
+}
+
+function renderRelated(currentPost) {
+  const grid = document.getElementById('related-posts-grid');
+  if (!grid) return;
+  const related = posts.filter(p => p.id !== currentPost.id && p.status === 'published' && p.category === currentPost.category).slice(0,3);
+  if (related.length === 0) { grid.innerHTML = ''; return; }
+  grid.innerHTML = related.map(p => `
+    <article class="post-card" onclick="openPost(${p.id})">
+      <img class="post-card-img" src="${p.image||'https://images.unsplash.com/photo-1519406596751-0a3ccc4937fe?w=600&q=80'}" alt="" loading="lazy">
+      <div class="post-card-body">
+        <span class="post-card-cat ${catClass(p.category)}">${p.category}</span>
+        <h3 class="post-card-title">${p.title}</h3>
+        <div class="post-card-meta"><span>${p.date}</span></div>
+      </div>
+    </article>
+  `).join('');
+}
+
+// ════════════════════════════════════════════════════════
+// SEARCH
+// ════════════════════════════════════════════════════════
+function handleSearch(query) {
+  if (!query.trim()) { renderPostsGrid(); return; }
+  const q = query.toLowerCase();
+  const grid = document.getElementById('posts-grid');
+  if (!grid) return;
+  const results = posts.filter(p => p.status === 'published' && (
+    p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q) ||
+    p.category.toLowerCase().includes(q) || (p.tags||[]).some(t => t.includes(q))
+  ));
+  if (results.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--ink-4)"><p style="font-size:20px;font-family:var(--serif)">No results for "<em>${query}</em>"</p></div>`;
+    return;
+  }
+  grid.innerHTML = results.map(p => `
+    <article class="post-card" onclick="openPost(${p.id})">
+      <img class="post-card-img" src="${p.image||'https://images.unsplash.com/photo-1519406596751-0a3ccc4937fe?w=600&q=80'}" alt="" loading="lazy">
+      <div class="post-card-body">
+        <span class="post-card-cat ${catClass(p.category)}">${p.category}</span>
+        <h3 class="post-card-title">${p.title}</h3>
+        <p class="post-card-excerpt">${p.excerpt}</p>
+        <div class="post-card-meta"><span>${p.date} · ${p.author}</span></div>
+      </div>
+    </article>
+  `).join('');
+}
+
+// ════════════════════════════════════════════════════════
+// AUTH
+// ════════════════════════════════════════════════════════
+function handleLogin() {
+  const email = document.getElementById('login-email').value;
+  const pass = document.getElementById('login-password').value;
+  const errEl = document.getElementById('auth-error');
+  if (email === 'admin@isooko.rw' && pass === 'admin123') {
+    errEl.classList.remove('show');
+    showView('view-admin');
+  } else {
+    errEl.classList.add('show');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('view-login').classList.contains('active')) handleLogin();
+});
+
+// ════════════════════════════════════════════════════════
+// ADMIN DASHBOARD
+// ════════════════════════════════════════════════════════
+function adminTab(tab, btn) {
+  ['overview','analytics','posts','editor','categories','media','settings'].forEach(t => {
+    const el = document.getElementById(`tab-${t}`);
+    if (el) el.style.display = 'none';
+  });
+  const el = document.getElementById(`tab-${tab}`);
+  if (el) el.style.display = 'block';
+
+  document.querySelectorAll('.admin-nav-item').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  if (tab === 'overview') renderAdminDashboard();
+  if (tab === 'posts') renderAdminPosts();
+  if (tab === 'editor') {
+    editingPostId = null;
+    document.getElementById('editor-mode-title').textContent = 'New Post';
+    document.getElementById('editor-title').value = '';
+    document.getElementById('editor-content').value = '';
+    document.getElementById('editor-excerpt').value = '';
+    document.getElementById('editor-category').value = '';
+    document.getElementById('editor-tags').value = '';
+    document.getElementById('editor-img-url').value = '';
+    document.getElementById('img-preview-el').style.display = 'none';
+    updateWordCount();
+  }
+  if (tab === 'categories') updateCategoryCounts();
+  if (tab === 'media') renderMediaGrid();
+  if (tab === 'analytics') renderAnalyticsTable();
+}
+
+function renderAdminDashboard() {
+  const total = posts.length;
+  const published = posts.filter(p => p.status === 'published').length;
+  const drafts = posts.filter(p => p.status === 'draft').length;
+  const totalViews = posts.reduce((s,p) => s + (p.views||0), 0);
+  document.getElementById('posts-badge').textContent = total;
+
+  const statsGrid = document.getElementById('stats-grid');
+  if (statsGrid) {
+    statsGrid.innerHTML = `
+      <div class="stat-card posts">
+        <div class="stat-icon">◉</div>
+        <div class="stat-value">${total}</div>
+        <div class="stat-label">Total Posts</div>
+        <div class="stat-change up">↑ ${published} published</div>
+      </div>
+      <div class="stat-card jobs">
+        <div class="stat-icon">◼</div>
+        <div class="stat-value">${posts.filter(p=>p.category==='jobs').length}</div>
+        <div class="stat-label">Job Listings</div>
+        <div class="stat-change up">↑ Active listings</div>
+      </div>
+      <div class="stat-card views">
+        <div class="stat-icon">◎</div>
+        <div class="stat-value">${totalViews.toLocaleString()}</div>
+        <div class="stat-label">Total Views</div>
+        <div class="stat-change up">↑ 18% this month</div>
+      </div>
+      <div class="stat-card users">
+        <div class="stat-icon">◈</div>
+        <div class="stat-value">${drafts}</div>
+        <div class="stat-label">Drafts</div>
+        <div class="stat-change ${drafts > 0 ? 'down' : 'up'}">${drafts > 0 ? '! Needs review' : '✓ All clear'}</div>
+      </div>
+    `;
+  }
+
+  const recentTable = document.getElementById('recent-posts-table');
+  if (recentTable) {
+    const recent = [...posts].sort((a,b) => b.id-a.id).slice(0,5);
+    recentTable.innerHTML = `
+      <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Views</th><th>Actions</th></tr></thead>
+      <tbody>${recent.map(p => `
+        <tr>
+          <td><strong style="font-family:var(--serif)">${p.title.substring(0,50)}${p.title.length>50?'…':''}</strong></td>
+          <td><span class="post-card-cat ${catClass(p.category)}" style="padding:2px 8px;font-size:10px">${p.category}</span></td>
+          <td><span class="status-badge status-${p.status}">${p.status}</span></td>
+          <td style="font-family:var(--mono)">${(p.views||0).toLocaleString()}</td>
+          <td><div class="table-actions">
+            <button class="tbl-btn edit" onclick="editPost(${p.id})">Edit</button>
+            <button class="tbl-btn" onclick="openPost(${p.id});showView('view-post')">View</button>
+          </div></td>
+        </tr>
+      `).join('')}</tbody>
+    `;
+  }
+
+  renderChart();
+}
+
+function renderChart() {
+  const container = document.getElementById('chart-container');
+  if (!container) return;
+  const data = [
+    { day: 'Mon', val: 320 }, { day: 'Tue', val: 480 }, { day: 'Wed', val: 390 },
+    { day: 'Thu', val: 650 }, { day: 'Fri', val: 820 }, { day: 'Sat', val: 560 },
+    { day: 'Sun', val: 430 }
+  ];
+  const max = Math.max(...data.map(d => d.val));
+  container.innerHTML = data.map(d => `
+    <div class="chart-bar" style="height:${Math.round((d.val/max)*160)}px" title="${d.val} views">
+      <span class="chart-bar-val">${d.val}</span>
+      <span class="chart-bar-label">${d.day}</span>
+    </div>
+  `).join('');
+}
+
+function renderAdminPosts(filtered = null) {
+  const tbody = document.getElementById('admin-posts-table');
+  const label = document.getElementById('posts-count-label');
+  if (!tbody) return;
+  const list = filtered || posts;
+  if (label) label.textContent = `${list.length} post${list.length !== 1 ? 's' : ''} total`;
+  tbody.innerHTML = list.map(p => `
+    <tr>
+      <td>
+        <strong style="font-family:var(--serif);display:block">${p.title.substring(0,55)}${p.title.length>55?'…':''}</strong>
+        <span style="font-size:11px;color:var(--ink-4)">${p.author}</span>
+      </td>
+      <td><span class="post-card-cat ${catClass(p.category)}" style="padding:2px 8px;font-size:10px">${p.category}</span></td>
+      <td><span class="status-badge status-${p.status}">${p.status}</span></td>
+      <td style="font-family:var(--mono);font-size:13px">${(p.views||0).toLocaleString()}</td>
+      <td style="font-size:13px;color:var(--ink-3)">${p.date}</td>
+      <td><div class="table-actions">
+        <button class="tbl-btn edit" onclick="editPost(${p.id})">Edit</button>
+        <button class="tbl-btn del" onclick="deletePost(${p.id})">Delete</button>
+        ${p.status==='draft'?`<button class="tbl-btn" onclick="publishPost(${p.id})">Publish</button>`:''}
+      </div></td>
+    </tr>
+  `).join('') || '<tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--ink-4)">No posts found.</td></tr>';
+}
+
+function filterAdminPosts(query) {
+  const q = (document.getElementById('admin-search')?.value || '').toLowerCase();
+  const cat = document.getElementById('admin-cat-filter')?.value || '';
+  let filtered = posts;
+  if (q) filtered = filtered.filter(p => p.title.toLowerCase().includes(q) || p.author.toLowerCase().includes(q));
+  if (cat) filtered = filtered.filter(p => p.category === cat);
+  renderAdminPosts(filtered);
+}
+
+function editPost(id) {
+  const p = posts.find(post => post.id === id);
+  if (!p) return;
+  editingPostId = id;
+  adminTab('editor', null);
+  document.getElementById('editor-mode-title').textContent = 'Edit Post';
+  setTimeout(() => {
+    document.getElementById('editor-title').value = p.title;
+    document.getElementById('editor-content').value = p.content || '';
+    document.getElementById('editor-excerpt').value = p.excerpt || '';
+    document.getElementById('editor-category').value = p.category || '';
+    document.getElementById('editor-tags').value = (p.tags||[]).join(', ');
+    document.getElementById('editor-img-url').value = p.image || '';
+    if (p.image) {
+      const prev = document.getElementById('img-preview-el');
+      prev.src = p.image; prev.style.display = 'block';
+    }
+    updateWordCount();
+  }, 50);
+}
+
+function deletePost(id) {
+  if (!confirm('Delete this post? This cannot be undone.')) return;
+  posts = posts.filter(p => p.id !== id);
+  renderAdminPosts();
+  document.getElementById('posts-badge').textContent = posts.length;
+  showToast('Post deleted.', 'error');
+}
+
+function publishPost(id) {
+  const p = posts.find(post => post.id === id);
+  if (p) { p.status = 'published'; renderAdminPosts(); showToast('Post published!', 'success'); }
+}
+
+function savePost(status) {
+  const title = document.getElementById('editor-title').value.trim();
+  const content = document.getElementById('editor-content').value.trim();
+  const category = document.getElementById('editor-category').value;
+  const excerpt = document.getElementById('editor-excerpt').value.trim();
+  const tags = document.getElementById('editor-tags').value.split(',').map(t => t.trim()).filter(Boolean);
+  const imgUrl = document.getElementById('editor-img-url').value.trim();
+
+  if (!title) { showToast('Please enter a post title.', 'error'); return; }
+  if (!category) { showToast('Please select a category.', 'error'); return; }
+
+  if (editingPostId) {
+    const p = posts.find(post => post.id === editingPostId);
+    if (p) { Object.assign(p, { title, content, category, excerpt, tags, image: imgUrl || p.image, status }); }
+    showToast(`Post updated (${status})!`, 'success');
+  } else {
+    const newPost = {
+      id: Date.now(), title, content, category, excerpt, tags,
+      image: imgUrl || 'https://images.unsplash.com/photo-1519406596751-0a3ccc4937fe?w=800&q=80',
+      status, author: 'Admin User', date: new Date().toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric'}),
+      views: 0, featured: false
+    };
+    posts.unshift(newPost);
+    showToast(`Post ${status === 'published' ? 'published' : 'saved as draft'}!`, 'success');
+  }
+  document.getElementById('posts-badge').textContent = posts.length;
+  adminTab('posts', null);
+}
+
+function insertFormat(type) {
+  const ta = document.getElementById('editor-content');
+  const formats = {
+    bold: '**bold text**', italic: '*italic text*',
+    h2: '\n## Heading\n', h3: '\n### Subheading\n',
+    quote: '\n> Your quote here\n', ul: '\n- Item 1\n- Item 2\n- Item 3\n',
+    ol: '\n1. First\n2. Second\n3. Third\n', link: '[Link text](https://example.com)',
+    hr: '\n---\n'
+  };
+  const insert = formats[type] || '';
+  const pos = ta.selectionStart;
+  ta.value = ta.value.slice(0, pos) + insert + ta.value.slice(ta.selectionEnd);
+  ta.selectionStart = ta.selectionEnd = pos + insert.length;
+  ta.focus();
+  updateWordCount();
+}
+
+function updateWordCount() {
+  const content = document.getElementById('editor-content')?.value || '';
+  const words = content.trim() ? content.trim().split(/\s+/).length : 0;
+  const mins = Math.ceil(words / 200);
+  const el = document.getElementById('word-count');
+  if (el) el.textContent = `${words.toLocaleString()} words · ${mins} min read`;
+}
+
+document.addEventListener('input', e => { if (e.target.id === 'editor-content') updateWordCount(); });
+
+function handleImageUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const prev = document.getElementById('img-preview-el');
+    prev.src = e.target.result;
+    prev.style.display = 'block';
+    document.getElementById('editor-img-url').value = e.target.result;
+  };
+  reader.readAsDataURL(file);
+  showToast('Image uploaded!', 'success');
+}
+
+function previewFromUrl(url) {
+  const prev = document.getElementById('img-preview-el');
+  if (url) { prev.src = url; prev.style.display = 'block'; }
+  else prev.style.display = 'none';
+}
+
+function updateCategoryCounts() {
+  ['news','jobs','articles','announcements'].forEach(c => {
+    const el = document.getElementById(`cat-${c}-count`);
+    if (el) el.textContent = posts.filter(p => p.category === c).length;
+  });
+}
+
+function addCategory() {
+  const name = prompt('Category name:');
+  if (name) showToast(`Category "${name}" added!`, 'success');
+}
+
+function renderMediaGrid() {
+  const grid = document.getElementById('media-grid');
+  if (!grid) return;
+  const images = posts.filter(p => p.image).map(p => ({ src: p.image, title: p.title }));
+  grid.innerHTML = images.map(img => `
+    <div style="cursor:pointer;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);position:relative" title="${img.title}">
+      <img src="${img.src}" alt="" style="width:100%;height:100px;object-fit:cover;display:block">
+      <div style="padding:6px 8px;font-size:11px;color:var(--ink-4);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">IMG</div>
+    </div>
+  `).join('');
+}
+
+function renderAnalyticsTable() {
+  const tbody = document.getElementById('analytics-table-body');
+  if (!tbody) return;
+  const sorted = [...posts].filter(p=>p.status==='published').sort((a,b)=>(b.views||0)-(a.views||0));
+  tbody.innerHTML = sorted.map(p => `
+    <tr>
+      <td><strong style="font-family:var(--serif)">${p.title.substring(0,50)}${p.title.length>50?'…':''}</strong></td>
+      <td><span class="post-card-cat ${catClass(p.category)}" style="padding:2px 8px;font-size:10px">${p.category}</span></td>
+      <td style="font-family:var(--mono)">${(p.views||0).toLocaleString()}</td>
+      <td style="font-family:var(--mono)">${Math.round(60 + Math.random()*35)}%</td>
+      <td style="font-size:13px;color:var(--ink-3)">${p.date}</td>
+    </tr>
+  `).join('');
+}
+
+// ════════════════════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════════════════════
+let toastTimer;
+function showToast(msg, type = 'success') {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = `toast ${type} show`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+// ════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════
+renderHome();
+</script>
+</body>
+</html>
